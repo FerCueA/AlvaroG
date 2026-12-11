@@ -7,6 +7,7 @@ const socials = [
 	{ name: "Instagram", href: SITE.socials.instagram, icon: "instagram" },
 	{ name: "TikTok", href: SITE.socials.tiktok, icon: "tiktok" },
 ];
+const currentYear = new Date().getFullYear();
 ---
 
 <footer id="contacto" class="border-t border-line">
@@ -16,13 +17,13 @@ const socials = [
 			<p class="mt-1 font-hanzi text-sm text-cinnabar" aria-hidden="true">
 				中医
 			</p>
-			<p class="mt-5 max-w-xs text-sm leading-relaxed text-ink-3">
+			<p class="mt-5 max-w-xs text-sm leading-relaxed text-ink-2">
 				{SITE.discipline}. Terapias a domicilio en {SITE.location}.
 			</p>
 		</div>
 
 		<div>
-			<h3 class="eyebrow">Contacto</h3>
+			<h2 class="eyebrow">Contacto</h2>
 			<ul class="mt-5 space-y-3 text-sm text-ink-2">
 				<li class="flex items-start gap-3">
 					<Icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cinnabar" />
@@ -49,7 +50,7 @@ const socials = [
 		</div>
 
 		<div>
-			<h3 class="eyebrow">Sígueme</h3>
+			<h2 class="eyebrow">Sígueme</h2>
 			<ul class="mt-5 space-y-3 text-sm text-ink-2">
 				{socials.map((social) => (
 					<li>
@@ -69,8 +70,10 @@ const socials = [
 	</div>
 
 	<div class="border-t border-line">
-		<div class="shell flex flex-col gap-3 py-6 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-			<p>© 2026 {SITE.name}. Todos los derechos reservados.</p>
+		<div class="shell flex flex-col gap-3 py-6 text-xs text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+			<p>
+				© {currentYear} {SITE.name}. Todos los derechos reservados.
+			</p>
 			<a
 				href={SITE.author.url}
 				target="_blank"

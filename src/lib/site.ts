@@ -11,6 +11,7 @@ export interface NavItem {
 
 export const SITE = {
 	name: "Álvaro García",
+	url: "https://alvarogarciaosteopata.es/",
 	discipline: "Osteopatía · Quiromasaje · Medicina china",
 	location: "Las Palmas de Gran Canaria",
 	phone: "+34634810054",
@@ -25,12 +26,11 @@ export const SITE = {
 		url: "https://aleixofdezcuevas.es/",
 	},
 	meta: {
-		title: "Terapias naturales en Las Palmas",
+		title: "Osteopatía a domicilio en Las Palmas | Álvaro García",
 		description:
-			"Osteopatía, acupuntura y terapias naturales a domicilio en Las Palmas de Gran Canaria.",
+			"Osteopatía, quiromasaje, acupuntura y medicina china a domicilio en Las Palmas de Gran Canaria. Consulta tratamientos y tarifas.",
 	},
 	availability: {
-		response: "Respuesta por WhatsApp el mismo día",
 		coverage: "A domicilio en Las Palmas de Gran Canaria",
 		/** Opcional: añadir horario real, p. ej. "Mañanas y tardes". Vacío = no se muestra. */
 		hours: "",

@@ -1,4 +1,12 @@
-/** Treatments offered. Kept separate from markup so content is easy to edit. */
+/**
+ * Treatment descriptions explain the method, not promised health outcomes.
+ * Definitions checked against:
+ * - https://www.osteopathy.org.uk/for-patients/about-osteopathy/what-is-osteopathy/
+ * - https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety
+ * - https://www.cancer.gov/publications/dictionaries/cancer-terms/def/moxibustion
+ * - https://www.hss.edu/health-library/move-better/kinesiology-tape
+ * - https://www.cancer.gov/publications/dictionaries/cancer-terms/def/auricular-acupuncture
+ */
 export interface Service {
 	title: string;
 	/** Hanzi label (decorative accent). Review with a native speaker. */
@@ -12,30 +20,30 @@ export const SERVICES: Service[] = [
 		title: "Osteopatía",
 		hanzi: "正骨",
 		image: "/images/osteopatia.jpg",
-		description: "Técnica manual para el reequilibrio corporal",
+		description: "Técnicas manuales de valoración y tratamiento.",
 	},
 	{
 		title: "Acupuntura",
 		hanzi: "针灸",
 		image: "/images/acupuntura.jpg",
-		description: "Estimulación de puntos energéticos para restaurar el flujo del cuerpo",
+		description: "Estimulación de puntos con agujas finas.",
 	},
 	{
 		title: "Moxibustión",
 		hanzi: "艾灸",
 		image: "/images/moxibustion.jpg",
-		description: "Terapia de calor tradicional para aliviar dolencias",
+		description: "Aplicación de calor con moxa en puntos seleccionados.",
 	},
 	{
 		title: "Vendaje neuromuscular",
 		hanzi: "贴扎",
 		image: "/images/vendaje.jpg",
-		description: "Soporte muscular sin limitar el movimiento",
+		description: "Vendaje elástico que acompaña el movimiento.",
 	},
 	{
 		title: "Auriculopuntura",
 		hanzi: "耳针",
 		image: "/images/auriculopuntura.jpg",
-		description: "Estimulación de puntos en la oreja para tratar diferentes dolencias",
+		description: "Estimulación de puntos específicos del pabellón auricular.",
 	},
 ];

@@ -2,7 +2,7 @@
 export interface Plan {
 	name: string;
 	price: string;
-	popular: boolean;
+	recommended: boolean;
 	desc: string;
 	perks?: string[];
 }
@@ -11,20 +11,20 @@ export const PLANS: Plan[] = [
 	{
 		name: "Sesión individual",
 		price: "40 €",
-		popular: false,
-		desc: "Una sesión completa para empezar tu recuperación.",
+		recommended: false,
+		desc: "Una sesión individual.",
 	},
 	{
 		name: "Bono 2 sesiones",
 		price: "70 €",
-		popular: false,
-		desc: "Ideal para trabajar un problema concreto en profundidad.",
+		recommended: false,
+		desc: "Dos sesiones para dar continuidad al tratamiento.",
 	},
 	{
 		name: "Bono 3 sesiones",
 		price: "105 €",
-		popular: true,
-		desc: "El plan más elegido. Permite un abordaje completo y una recuperación real, con seguimiento entre sesiones.",
+		recommended: true,
+		desc: "Tres sesiones con evaluación inicial y seguimiento entre sesiones.",
 		perks: [
 			"3 sesiones personalizadas",
 			"Evaluación inicial incluida",
@@ -36,7 +36,7 @@ export const PLANS: Plan[] = [
 	{
 		name: "Bono 5 sesiones",
 		price: "175 €",
-		popular: false,
-		desc: "Para un tratamiento continuado y resultados duraderos.",
+		recommended: false,
+		desc: "Cinco sesiones para dar continuidad al tratamiento.",
 	},
 ];

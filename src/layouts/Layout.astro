@@ -8,6 +8,14 @@ interface Props {
 }
 
 const { title = SITE.meta.title, description = SITE.meta.description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
+const websiteStructuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: SITE.name,
+	url: SITE.url,
+	inLanguage: "es-ES",
+});
 ---
 
 <!doctype html>
@@ -16,19 +24,50 @@ const { title = SITE.meta.title, description = SITE.meta.description } = Astro.p
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl.href} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link
+			rel="preload"
+			href="/fonts/hanken-grotesk-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/fonts/cormorant-garamond-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/fonts/noto-serif-sc-hanzi-subset.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<title>{title}</title>
-		<script is:inline>
-			document.documentElement.classList.add("js");
-		</script>
+		<script type="application/ld+json" set:html={websiteStructuredData}></script>
 	</head>
 	<body>
 		<slot />
 
 		<script>
-			import { initMeridianReveal, initScrollMotion } from "../scripts/motion";
+			import { initMotion } from "../scripts/motion";
 
-			initScrollMotion();
-			initMeridianReveal();
+			initMotion();
 		</script>
 	</body>
 </html>

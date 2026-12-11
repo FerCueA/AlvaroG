@@ -1,143 +1,76 @@
-# 🧘 Landing de Álvaro García
+# Landing de Álvaro García
 
-**Web de osteopatía, quiromasaje y medicina china a domicilio en Las Palmas de Gran Canaria.**
+Landing estática de una página para presentar tratamientos, tarifas y formas de
+contacto. Las reservas se inician mediante enlaces a WhatsApp.
 
-[![Astro](https://img.shields.io/badge/Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com)
+Sitio público: [alvarogarciaosteopata.es](https://alvarogarciaosteopata.es/).
 
-Landing page construida con **Astro** y **Tailwind CSS**, pensada para la conversión en móvil con reservas por WhatsApp. Presenta los tratamientos, los precios y la vía de contacto de forma clara, rápida y fácil de mantener.
+## Tecnologías
 
-🌍 **Autoría:** [aleixofdezcuevas.es](https://aleixofdezcuevas.es/)
+- Astro 7 y TypeScript
+- Tailwind CSS 4
+- CSS y `IntersectionObserver` nativos para movimiento opcional (sin librería de animación)
+- Vitest, ESLint y Prettier para validación
+- Netlify para despliegue (`dist/`)
 
----
+Las fuentes WOFF2 se alojan en `public/fonts/` y sus licencias OFL están en el
+mismo directorio. La fuente Hanzi contiene solo los caracteres usados por la
+identidad actual.
 
-## ✨ Qué incluye
+## Requisitos
 
-- 🀄 **Identidad de medicina china**: tinta, papel y cinabrio; hanzi como acento y un sistema de **marcadores de meridiano** en lugar de cards.
-- 🏠 **Apertura editorial** con CTA a WhatsApp y datos de confianza.
-- 🖋️ **Manifiesto** breve con el enfoque de trabajo.
-- 💆 **Tratamientos** como capítulos (hanzi, descripción y reserva directa).
-- 💶 **Precios** en lista sobria con plan recomendado.
-- 📲 **CTA final** con sello y disponibilidad; footer con contacto y redes.
-- 🧭 **Navegación** con cabecera sticky en escritorio y barra inferior flotante en móvil.
-- 🪄 **Animaciones** de aparición al hacer scroll, respetando `prefers-reduced-motion`.
-- ♿ **Responsive** mobile-first y accesible (foco visible, áreas táctiles, contraste).
-- 🧩 **Contenido centralizado** en `src/data` y `src/lib`, separado de la presentación.
-- 🎨 **Design system** con tokens en `src/styles/global.css` documentado en `DESIGN.md`.
+- Node.js `>=22.23.4` (CI/despliegue: `22.24.0`)
+- npm
 
----
-
-## 🛠️ Tecnologías
-
-**🎨 Frontend**
-[![Astro](https://img.shields.io/badge/Astro-FF5D01?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black)](https://gsap.com)
-[![Lenis](https://img.shields.io/badge/Lenis-111827?style=flat-square&logoColor=white)](https://github.com/darkroomengineering/lenis)
-
-**🧰 Calidad y tooling**
-[![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white)](https://eslint.org)
-[![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black)](https://prettier.io)
-[![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)](https://www.netlify.com)
-
----
-
-## 🚀 Puesta en marcha
-
-### Requisitos
-
-- 🟢 `Node.js >= 22.12.0`
-- 📦 `npm`
-
-### Comandos
+## Empezar
 
 ```bash
-npm install       # instalar dependencias
-npm run dev       # entorno de desarrollo → http://localhost:4321
-npm run build     # generar la versión estática en dist/
-npm run preview   # servir localmente la build generada
+npm ci
+npm run dev
 ```
 
----
+El servidor local muestra la dirección disponible (por defecto,
+`http://localhost:4321`).
 
-## 🧾 Scripts
+## Comprobaciones
 
-| Script                 | Descripción                                 |
-| ---------------------- | ------------------------------------------- |
-| `npm run dev`          | Inicia el entorno de desarrollo             |
-| `npm run build`        | Genera la versión estática en `dist/`       |
-| `npm run preview`      | Sirve localmente la build generada          |
-| `npm run check`        | Valida tipos y plantillas con `astro check` |
-| `npm run lint`         | Analiza el código con ESLint                |
-| `npm run format`       | Formatea el código con Prettier             |
-| `npm run format:check` | Comprueba el formato sin modificar archivos |
-
-> ℹ️ El proyecto todavía no tiene tests configurados.
-
----
-
-## 📁 Estructura
-
-```
-src/
-  components/
-    layout/           # Header, Footer, MobileNav
-    sections/         # Hero, Manifesto, Treatments, Pricing, Testimonials, Cta
-    ui/               # Componentes base reutilizables
-      Icon.astro
-      SectionHeading.astro
-      WhatsAppButton.astro
-  data/               # Contenido
-    services.ts       # Tratamientos (con hanzi)
-    plans.ts          # Precios
-    testimonials.ts   # Casos (opcional; vacío = sección oculta)
-  lib/                # Config y dominio
-    site.ts           # Identidad, contacto, navegación y metadatos
-    whatsapp.ts       # Mensajes y whatsappUrl()
-  scripts/
-    motion.ts         # Smooth scroll, reveals y marcador de meridiano
-  layouts/
-    Layout.astro
-  pages/
-    index.astro
-  styles/
-    global.css        # Tokens del design system
+```bash
+npm audit
+npm run format:check
+npm run lint
+npm run check
+npm test
+npm run build
 ```
 
-> 💡 Para cambiar textos, tratamientos o precios normalmente basta con editar
-> `src/data/*.ts`. Para datos de contacto, navegación y metadatos, edita
-> `src/lib/site.ts`.
+`npm run preview` sirve localmente el resultado generado en `dist/`. La misma
+secuencia de validación se ejecuta en GitHub Actions.
 
----
+## Mapa del repositorio
 
-## 🚀 Despliegue
+- `src/pages/`: página principal y endpoints de sitemap/robots.
+- `src/layouts/`: documento HTML, metadatos y scripts compartidos.
+- `src/components/`: chrome global, secciones y primitivas UI.
+- `src/assets/`: originales no publicados que se conservan para posible uso futuro.
+- `src/data/`: tratamientos, tarifas y testimonios.
+- `src/lib/`: configuración del sitio y enlaces/mensajes de WhatsApp.
+- `src/scripts/`: comportamiento de navegador.
+- `src/styles/`: tokens y estilos base.
+- `public/`: favicon, imágenes y subconjuntos de fuentes locales.
 
-Proyecto estático apto para **Netlify**, **Vercel**, **GitHub Pages** o hosting tradicional. La configuración de Netlify ya está incluida en `netlify.toml`.
+## Documentación
 
-- **Comando de build:** `npm run build`
-- **Carpeta de publicación:** `dist`
+- [`AGENTS.md`](./AGENTS.md): mapa, convenciones y validaciones para agentes y
+  colaboradores.
+- [`ARCHITECTURE.md`](./ARCHITECTURE.md): módulos y flujo de datos.
+- [`DESIGN.md`](./DESIGN.md): tokens, componentes y criterios visuales.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md): flujo de cambios y revisión.
 
----
-
-## 📫 Contacto
-
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-634_810_054-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/34634810054)
-[![Instagram](https://img.shields.io/badge/Instagram-alvaro__garcia__osteopata-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/alvaro_garcia_osteopata/)
-[![TikTok](https://img.shields.io/badge/TikTok-osteopata.lvaro-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@osteopata.lvaro)
-
----
-
-## 📚 Documentación adicional
-
-- [`ARCHITECTURE.md`](./ARCHITECTURE.md) — cómo está construido el proyecto.
-- [`DESIGN.md`](./DESIGN.md) — sistema de diseño (referencia obligatoria para UI).
-- [`AGENTS.md`](./AGENTS.md) — reglas para agentes de IA.
-
----
+Contacto, navegación, metadatos y dominio canónico se mantienen en
+`src/lib/site.ts`; `SITE.url` alimenta canonical, `robots.txt` y sitemap. No
+cambies afirmaciones comerciales, testimonios ni datos personales sin una fuente
+confirmada.
 
 ## Autoría
 
-- Desarrollo de la web: [aleixofdezcuevas.es](https://aleixofdezcuevas.es/)
+Desarrollo web: [aleixofdezcuevas.es](https://aleixofdezcuevas.es/).

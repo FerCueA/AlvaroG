@@ -1,44 +1,118 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap");
 @import "tailwindcss";
+
+@font-face {
+	font-family: "Cormorant Garamond";
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url("/fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Cormorant Garamond";
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Hanken Grotesk";
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Hanken Grotesk";
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Noto Serif SC";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/noto-serif-sc-hanzi-subset.woff2") format("woff2");
+	unicode-range:
+		U+4E2D, U+533B, U+624E, U+6B63, U+6C14, U+7078, U+8033, U+827E, U+8D34, U+9488, U+9AA8;
+}
 
 /* ------------------------------------------------------------------ */
 /*  Design tokens · 「Tinta」 (ink, paper, cinnabar)                    */
 /*  Single source of truth for the visual system. See DESIGN.md.        */
 /* ------------------------------------------------------------------ */
 @theme {
+	/* Typography: Tailwind defaults plus role-specific editorial exceptions. */
 	--font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
 	--font-hanzi: "Noto Serif SC", "Cormorant Garamond", serif;
+	--text-watermark-hero: 14rem;
+	--text-watermark-hero-wide: 22rem;
+	--text-watermark-manifesto: 9rem;
+	--text-watermark-manifesto-wide: 15rem;
+	--leading-watermark: 0.8;
+	--leading-hero: 1.02;
+	--leading-cta: 1.05;
+	--leading-section: 1.1;
+	--leading-manifesto: 1.2;
+	--tracking-eyebrow: 0.22em;
+	--tracking-recommendation: 0.2em;
 
-	/* Paper + ink */
+	/* Layout offsets for anchors and the fixed mobile navigation. */
+	--spacing-anchor-offset: 5rem;
+	--spacing-mobile-nav: 5.5rem;
+
+	/* Colors */
 	--color-paper: #f4efe3;
 	--color-paper-2: #eae2d1;
 	--color-ink: #1b1916;
 	--color-ink-2: #554f45;
-	--color-ink-3: #857d6f;
+	--color-ink-3: #70685c;
 	--color-line: #d8cfbc;
 
-	/* Cinnabar: the single accent (seals, points, actions) */
 	--color-cinnabar: #b23a2e;
 	--color-cinnabar-600: #8f2c22;
-
-	/* Sparingly: jade */
 	--color-jade: #5c7360;
 
-	/* Semantic feedback */
-	--color-success: #4f7a4a;
-	--color-warning: #b07d2b;
-	--color-danger: #b4453a;
-
-	/* Radius: print-like, small. Squares for seals. */
+	/* Shape and motion */
 	--radius-control: 0.25rem;
 	--radius-surface: 0.5rem;
+	--radius-seal: 0.15rem;
+	--duration-image: 500ms;
+	--duration-marker: 500ms;
+	--duration-meridian: 650ms;
+	--duration-reveal: 1050ms;
+	--duration-watermark: 1200ms;
 }
 
 @layer base {
 	html {
 		scroll-behavior: smooth;
 		-webkit-text-size-adjust: 100%;
+	}
+
+	section[id],
+	footer[id] {
+		scroll-margin-top: var(--spacing-anchor-offset);
 	}
 
 	body {
@@ -48,7 +122,7 @@
 		text-rendering: optimizeLegibility;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
-		padding-bottom: 5.5rem;
+		padding-bottom: var(--spacing-mobile-nav);
 	}
 
 	/* Display face for headings; light, calligraphic, lots of air. */
@@ -62,7 +136,7 @@
 	}
 
 	::selection {
-		background-color: #e6c9c3;
+		background-color: var(--color-paper-2);
 		color: var(--color-ink);
 	}
 
@@ -78,6 +152,21 @@
 }
 
 @layer components {
+	@media (min-width: 768px) {
+		html.motion-ready [data-reveal] {
+			transform: translateY(calc(var(--spacing) * 12));
+			opacity: 0;
+			transition:
+				opacity var(--duration-reveal) cubic-bezier(0.2, 0.7, 0.2, 1),
+				transform var(--duration-reveal) cubic-bezier(0.2, 0.7, 0.2, 1);
+		}
+
+		html.motion-ready [data-reveal].is-visible {
+			transform: none;
+			opacity: 1;
+		}
+	}
+
 	/* Consistent page gutter. Narrower than before: scroll-like reading. */
 	.shell {
 		@apply mx-auto w-full max-w-5xl px-6;
@@ -85,12 +174,12 @@
 
 	/* Small uppercase label, quiet. */
 	.eyebrow {
-		@apply text-xs font-medium tracking-[0.22em] text-ink-3 uppercase;
+		@apply text-xs font-medium tracking-eyebrow text-ink-3 uppercase;
 	}
 
 	/* Cinnabar seal (印章). */
 	.seal {
-		@apply inline-flex h-9 w-9 items-center justify-center rounded-[0.15rem] bg-cinnabar font-hanzi text-lg leading-none text-paper;
+		@apply inline-flex h-9 w-9 items-center justify-center rounded-seal bg-cinnabar font-hanzi text-lg leading-none text-paper;
 	}
 
 	/* Button hierarchy. */
@@ -120,10 +209,17 @@
 		transform: translateX(3px);
 	}
 
+	.skip-link {
+		@apply fixed -top-14 left-3 z-50 rounded-control bg-cinnabar px-4 py-3 text-paper;
+	}
+	.skip-link:focus-visible {
+		@apply top-3;
+	}
+
 	/* Unifies mixed stock photos into one ink/sepia look. */
 	.img-ink {
 		filter: grayscale(1) sepia(0.24) contrast(1.04);
-		transition: filter 500ms ease;
+		transition: filter var(--duration-image) ease;
 	}
 	.img-ink:hover {
 		filter: grayscale(0.15) sepia(0.05) contrast(1.02);
@@ -150,6 +246,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
 	* {
 		transition: none !important;
 		animation: none !important;
